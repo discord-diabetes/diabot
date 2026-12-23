@@ -4,7 +4,6 @@ plugins {
     id("java")
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.shadow)
-    alias(libs.plugins.detekt)
     alias(libs.plugins.release)
     alias(libs.plugins.versions)
 }
@@ -26,10 +25,6 @@ tasks.withType<DependencyUpdatesTask>().configureEach {
     }
 }
 
-val reportMerge = tasks.register<io.gitlab.arturbosch.detekt.report.ReportMergeTask>("reportMerge") {
-    output.set(layout.buildDirectory.file("reports/detekt/merge.sarif"))
-}
-
 dependencies {
     implementation(project(":bot"))
 }
@@ -39,16 +34,12 @@ allprojects {
 
     val libs = rootProject.libs
     apply(plugin = "org.jetbrains.kotlin.jvm")
-    apply(plugin = "io.gitlab.arturbosch.detekt")
 
     dependencies {
         implementation(libs.kotlin.stdlib)
         implementation(libs.kotlin.reflect)
         implementation(libs.coroutines.core)
         implementation(libs.coroutines.reactor)
-
-        add("detekt", libs.detekt.formatting)
-        add("detekt", libs.detekt.cli)
 
         testImplementation(libs.junit.engine)
         testImplementation(libs.junit.params)
@@ -64,44 +55,6 @@ allprojects {
     tasks.withType<Test>().configureEach {
         useJUnitPlatform()
         systemProperty("junit.jupiter.testinstance.lifecycle.default", "per_class")
-    }
-
-    detekt {
-        buildUponDefaultConfig = true // preconfigure defaults
-        allRules = false // activate all available (even unstable) rules.
-        config.setFrom("$rootDir/config/detekt/detekt.yml")
-        // point to your custom config defining rules to run, overwriting default behavior
-        baseline = file("config/detekt/baseline.xml")
-        autoCorrect = true
-
-        source.setFrom(
-            "src/main/java",
-            "src/test/java",
-        )
-    }
-
-    tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
-        // Detekt 1.23.8 supports JVM targets only through 22.
-        jvmTarget = "22"
-        reports {
-            html.required.set(true)
-            html.outputLocation.set(layout.buildDirectory.file("reports/detekt.html"))
-
-            txt.required.set(true)
-            txt.outputLocation.set(layout.buildDirectory.file("reports/detekt.txt"))
-
-            sarif.required.set(true)
-            sarif.outputLocation.set(layout.buildDirectory.file("reports/detekt.sarif"))
-
-            md.required.set(false)
-            xml.required.set(false)
-        }
-
-        finalizedBy(reportMerge)
-    }
-
-    reportMerge.configure {
-        input.from(layout.buildDirectory.file("reports/detekt.sarif"))
     }
 }
 

@@ -2,7 +2,6 @@
 # Plugins
 kotlin = "2.4.21"
 kotlin-coroutines = "1.11.0"
-detekt = "1.23.8"
 shadow = "9.6.1"
 release-plugin = "4.0.0"
 versions-plugin = "0.67.0"
@@ -54,7 +53,6 @@ xchart = "4.0.4"
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 release = { id = "net.researchgate.release", version.ref = "release-plugin" }
 versions = { id = "io.github.ben-manes.versions", version.ref = "versions-plugin" }
 
@@ -64,9 +62,6 @@ kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", vers
 
 coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlin-coroutines" }
 coroutines-reactor = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-reactor", version.ref = "kotlin-coroutines" }
-
-detekt-formatting = { group = "io.gitlab.arturbosch.detekt", name = "detekt-formatting", version.ref = "detekt" }
-detekt-cli = { group = "io.gitlab.arturbosch.detekt", name = "detekt-cli", version.ref = "detekt" }
 
 junit-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "junit" }
 junit-params = { group = "org.junit.jupiter", name = "junit-jupiter-params", version.ref = "junit" }
