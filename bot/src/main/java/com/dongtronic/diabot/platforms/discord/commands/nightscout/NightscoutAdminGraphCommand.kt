@@ -22,6 +22,7 @@ class NightscoutAdminGraphCommand(category: Category, parent: Command?) : Discor
             this.parent!!.name + " graph",
             this.parent.name + " graph false"
         )
+        this.userPermissions = parent?.userPermissions
     }
 
     override fun execute(event: CommandEvent) {
