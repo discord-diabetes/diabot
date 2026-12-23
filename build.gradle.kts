@@ -81,7 +81,6 @@ tasks.jar {
 }
 
 release {
-    tagTemplate = "v$version"
     git {
         requireBranch = "main"
         signTag = true
