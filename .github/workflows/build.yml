@@ -26,14 +26,17 @@ jobs:
           ./gradlew detekt
 
       - name: Make artifact location URIs relative
-        continue-on-error: true
+        env:
+          GITHUB_WORKSPACE_PATH: ${{ github.workspace }}
         run: |
-          echo "$(
-            jq \
-              --arg github_workspace ${{ github.workspace }} \
-              '. | ( .runs[].results[].locations[].physicalLocation.artifactLocation.uri |= if test($github_workspace) then .[($github_workspace | length | . + 1):] else . end )' \
-              ${{ github.workspace }}/build/reports/detekt/merge.sarif
-          )" > ${{ github.workspace }}/build/reports/detekt/merge.sarif
+          report="$GITHUB_WORKSPACE_PATH/build/reports/detekt/merge.sarif"
+          temporary_report="$(mktemp "${report}.XXXXXX")"
+          trap 'rm -f "$temporary_report"' EXIT
+          jq -e --arg prefix "$GITHUB_WORKSPACE_PATH/" \
+            '(.runs[]?.results[]?.locations[]?.physicalLocation.artifactLocation.uri | select(type == "string")) |=
+              if startswith($prefix) then ltrimstr($prefix) else . end' \
+            "$report" > "$temporary_report"
+          mv "$temporary_report" "$report"
 
       - uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2
         with:
