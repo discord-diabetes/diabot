@@ -46,7 +46,7 @@ class AboutCommand(
         if (event.guild == null) {
             builder.setColor(color)
         } else {
-            builder.setColor(event.guild.selfMember.color)
+            builder.setColor(event.guild.selfMember.colors.primary)
         }
         builder.setAuthor("All about " + event.selfUser.name + "!", "https://github.com/discord-diabetes/diabot", event.selfUser.avatarUrl)
         val join = !(event.client.serverInvite == null || event.client.serverInvite.isEmpty())

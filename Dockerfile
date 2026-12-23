@@ -1,4 +1,4 @@
-FROM docker.io/library/gradle:9.9 as build
+FROM docker.io/library/gradle:9.9-jdk25 as build
 WORKDIR /app
 COPY . .
 RUN gradle stage

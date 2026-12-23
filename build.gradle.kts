@@ -81,6 +81,8 @@ allprojects {
     }
 
     tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
+        // Detekt 1.23.8 supports JVM targets only through 22.
+        jvmTarget = "22"
         reports {
             html.required.set(true)
             html.outputLocation.set(layout.buildDirectory.file("reports/detekt.html"))
