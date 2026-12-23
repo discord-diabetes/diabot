@@ -13,7 +13,6 @@ class AdminUsernamePatternCommand(category: Category, parent: Command?) : Discor
     init {
         this.name = "pattern"
         this.help = "Set or view username enforcement pattern"
-        this.guildOnly = true
         this.aliases = arrayOf("p", "pat", "s", "set")
         this.userPermissions = this.parent!!.userPermissions
     }

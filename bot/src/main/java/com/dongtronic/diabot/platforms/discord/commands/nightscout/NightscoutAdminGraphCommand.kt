@@ -15,12 +15,11 @@ class NightscoutAdminGraphCommand(category: Category, parent: Command?) : Discor
         this.help = "Controls if the `nightscoutgraph` command is enabled. Toggles with no argument"
         this.arguments = "[setting]"
         this.aliases = arrayOf("graphing", "graphs", "g")
-        this.guildOnly = true
         this.ownerCommand = false
         this.category = category
         this.examples = arrayOf(
-            this.parent!!.name + " graph",
-            this.parent.name + " graph false"
+                this.parent!!.name + " graph",
+                this.parent.name + " graph false"
         )
         this.userPermissions = parent?.userPermissions
     }

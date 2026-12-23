@@ -36,8 +36,6 @@ Diabot primarily uses environment variables for core configuration. A list of th
 | HOME_GUILD_MESSAGE              | N/A            | No       | If users attempt to run the above commands, this message will be sent in response.                                                                                           |
 | DIABOT_DEBUG                    | N/A            | No       | If this is set, the bot's command prefix will be changed to `dl` from `diabot`. This is to help with running a test instance alongside the main Diabot.                      |
 | superusers                      | N/A            | No       | Comma-separated list of Discord user IDs which are permitted to use `diabot shutdown`.                                                                                       |
-| nutritionixappid                | N/A            | No       | Sets the Nutritionix app ID for `diabot nutrition`.                                                                                                                          |
-| nutritionixsecret               | N/A            | No       | Sets the Nutritionix secret for `diabot nutrition`.                                                                                                                          |
 </details>
 
 ### Creating a Discord bot account

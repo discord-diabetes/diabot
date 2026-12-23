@@ -1,9 +1,9 @@
-FROM gradle:8.14 as build
+FROM docker.io/library/gradle:9.9 as build
 WORKDIR /app
 COPY . .
 RUN gradle stage
 
-FROM eclipse-temurin:21-alpine
+FROM eclipse-temurin:25-alpine
 
 WORKDIR /app/
 

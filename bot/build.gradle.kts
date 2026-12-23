@@ -25,6 +25,7 @@ dependencies {
     // Database
     implementation(libs.jedis) // Will be removed in #217
     implementation(libs.mongodb.reactivestreams)
+    implementation(libs.mongodb.sync)
     implementation(libs.kmongo.async)
 
     // Database Migrations

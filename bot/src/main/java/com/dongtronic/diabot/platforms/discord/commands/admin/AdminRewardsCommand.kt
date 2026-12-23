@@ -14,18 +14,17 @@ class AdminRewardsCommand(category: Category, parent: Command?) : DiscordCommand
     init {
         this.name = "rewards"
         this.help = "Rewards settings"
-        this.guildOnly = true
         this.ownerCommand = false
         this.aliases = arrayOf("r", "roles")
         this.examples = arrayOf("diabot admin rewards list", "diabot admin rewards add <required role> <reward role>")
         this.userPermissions = arrayOf(Permission.MANAGE_ROLES)
         this.children = arrayOf(
-            AdminRewardAddCommand(category, this),
-            AdminRewardDeleteCommand(category, this),
-            AdminRewardListCommand(category, this),
-            AdminRewardOptinCommand(category, this),
-            AdminRewardOptoutCommand(category, this),
-            AdminRewardListOptoutsCommand(category, this)
+                AdminRewardAddCommand(category, this),
+                AdminRewardDeleteCommand(category, this),
+                AdminRewardListCommand(category, this),
+                AdminRewardOptinCommand(category, this),
+                AdminRewardOptoutCommand(category, this),
+                AdminRewardListOptoutsCommand(category, this)
         )
     }
 

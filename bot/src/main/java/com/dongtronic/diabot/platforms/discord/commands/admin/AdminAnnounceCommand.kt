@@ -16,7 +16,6 @@ class AdminAnnounceCommand(category: Category, parent: Command?) : DiscordComman
         this.name = "announce"
         this.help = "Announce a message in a channel"
         this.arguments = "<channel> <message>"
-        this.guildOnly = true
         this.ownerCommand = false
         this.userPermissions = arrayOf(Permission.ADMINISTRATOR)
     }

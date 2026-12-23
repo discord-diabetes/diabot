@@ -12,7 +12,6 @@ class SampleCommand(category: Category, parent: Command?) : DiscordCommand(categ
     init {
         this.name = "test"
         this.help = "checks the bot's latency"
-        this.guildOnly = true
         this.ownerCommand = false
         this.aliases = arrayOf("tast", "tost")
         this.userPermissions = arrayOf(Permission.ADMINISTRATOR)

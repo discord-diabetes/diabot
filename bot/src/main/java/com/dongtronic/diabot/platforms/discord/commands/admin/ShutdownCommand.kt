@@ -3,6 +3,7 @@ package com.dongtronic.diabot.platforms.discord.commands.admin
 import com.dongtronic.diabot.platforms.discord.commands.DiscordCommand
 import com.dongtronic.diabot.util.logger
 import com.jagrosh.jdautilities.command.CommandEvent
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 /**
  * @author John Grosh (jagrosh)
@@ -12,7 +13,7 @@ class ShutdownCommand(category: Category) : DiscordCommand(category, null) {
     init {
         this.name = "shutdown"
         this.help = "safely shuts off the bot"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.ownerCommand = false
         this.aliases = arrayOf("heckoff", "fuckoff", "removethyself", "remove")
         this.hidden = true

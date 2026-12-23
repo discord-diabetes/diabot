@@ -15,7 +15,6 @@ class AdminRewardOptoutCommand(category: Category, parent: Command?) : DiscordCo
     init {
         this.name = "optout"
         this.help = "Opt user out of rewards"
-        this.guildOnly = true
         this.aliases = arrayOf("o", "oo")
         this.userPermissions = this.parent!!.userPermissions
     }
@@ -34,7 +33,7 @@ class AdminRewardOptoutCommand(category: Category, parent: Command?) : DiscordCo
 
                 val userId = args[0]
                 event.guild.getMemberById(userId)?.user
-                    ?: throw IllegalArgumentException("User `$userId` is not in the server")
+                        ?: throw IllegalArgumentException("User `$userId` is not in the server")
             } else {
                 event.message.mentions.users[0]
             }

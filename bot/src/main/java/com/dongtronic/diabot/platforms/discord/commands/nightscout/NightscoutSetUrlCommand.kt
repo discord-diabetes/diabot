@@ -6,6 +6,7 @@ import com.dongtronic.diabot.util.logger
 import com.jagrosh.jdautilities.command.Command
 import com.jagrosh.jdautilities.command.CommandEvent
 import net.dv8tion.jda.api.exceptions.InsufficientPermissionException
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class NightscoutSetUrlCommand(category: Category, parent: Command?) : DiscordCommand(category, parent) {
 
@@ -15,7 +16,7 @@ class NightscoutSetUrlCommand(category: Category, parent: Command?) : DiscordCom
         this.ownerCommand = false
         this.aliases = arrayOf("s")
         this.category = category
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.examples = arrayOf(this.parent!!.name + " set <url>")
     }
 
@@ -45,8 +46,8 @@ class NightscoutSetUrlCommand(category: Category, parent: Command?) : DiscordCom
         } catch (ex: InsufficientPermissionException) {
             logger.info("Could not remove command message due to missing permission: ${ex.permission}")
             event.replyError(
-                "Could not remove command message due to missing `${ex.permission}` permission. " +
-                    "Please remove the message yourself to protect your privacy."
+                    "Could not remove command message due to missing `${ex.permission}` permission. " +
+                            "Please remove the message yourself to protect your privacy."
             )
         } catch (ex: IllegalStateException) {
             logger.info("Could not delete command message. probably in a DM", ex)

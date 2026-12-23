@@ -13,7 +13,6 @@ class InfoDeleteCommand(category: Category, parent: Command) : DiscordCommand(ca
     init {
         this.name = "delete"
         this.help = "Delete project information"
-        this.guildOnly = true
         this.aliases = arrayOf("d", "del", "rem", "remove")
         this.userPermissions = arrayOf(Permission.MANAGE_CHANNEL)
         this.examples = arrayOf(this.getName() + " openaps")

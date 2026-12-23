@@ -9,15 +9,14 @@ class AdminCommand(category: Category) : DiscordCommand(category, null) {
     init {
         this.name = "admin"
         this.help = "Administrator commands"
-        this.guildOnly = true
         this.aliases = arrayOf("a")
         this.examples = arrayOf()
         this.userPermissions = arrayOf(Permission.ADMINISTRATOR)
         this.children = arrayOf(
-            AdminUsernameCommand(category, this),
-            AdminRewardsCommand(category, this),
-            AdminChannelsCommand(category, this),
-            AdminAnnounceCommand(category, this),
+                AdminUsernameCommand(category, this),
+                AdminRewardsCommand(category, this),
+                AdminChannelsCommand(category, this),
+                AdminAnnounceCommand(category, this),
         )
     }
 

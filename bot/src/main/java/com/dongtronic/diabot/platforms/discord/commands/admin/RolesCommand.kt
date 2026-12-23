@@ -9,7 +9,6 @@ class RolesCommand(category: Category) : DiscordCommand(category, null) {
     init {
         this.name = "roles"
         this.help = "Get all roles in the server"
-        this.guildOnly = true
         this.userPermissions = arrayOf(Permission.ADMINISTRATOR)
     }
 

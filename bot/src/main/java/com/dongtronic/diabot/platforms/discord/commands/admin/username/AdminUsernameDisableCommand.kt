@@ -13,7 +13,6 @@ class AdminUsernameDisableCommand(category: Category, parent: Command?) : Discor
     init {
         this.name = "disable"
         this.help = "Disable username pattern enforcement"
-        this.guildOnly = true
         this.aliases = arrayOf("d")
         this.userPermissions = this.parent!!.userPermissions
     }

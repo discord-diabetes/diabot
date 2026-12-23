@@ -5,6 +5,7 @@ import com.dongtronic.diabot.platforms.discord.commands.DiscordCommand
 import com.dongtronic.diabot.util.logger
 import com.jagrosh.jdautilities.command.CommandEvent
 import net.dv8tion.jda.api.EmbedBuilder
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class InfoCommand(category: Category) : DiscordCommand(category, null) {
 
@@ -13,13 +14,13 @@ class InfoCommand(category: Category) : DiscordCommand(category, null) {
     init {
         this.name = "info"
         this.help = "Project Information. Administrators can add new projects"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.aliases = arrayOf("i")
         this.examples = arrayOf()
         this.children = arrayOf(
-            InfoSetCommand(category, this),
-            InfoListCommand(category, this),
-            InfoDeleteCommand(category, this)
+                InfoSetCommand(category, this),
+                InfoListCommand(category, this),
+                InfoDeleteCommand(category, this)
         )
     }
 

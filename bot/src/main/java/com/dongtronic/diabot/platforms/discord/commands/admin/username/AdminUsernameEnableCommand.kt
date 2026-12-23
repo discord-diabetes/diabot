@@ -13,7 +13,6 @@ class AdminUsernameEnableCommand(category: Category, parent: Command?) : Discord
     init {
         this.name = "enable"
         this.help = "Enable username pattern enforcement"
-        this.guildOnly = true
         this.aliases = arrayOf("e")
         this.userPermissions = this.parent!!.userPermissions
     }

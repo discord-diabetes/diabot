@@ -14,7 +14,6 @@ class AdminRewardAddCommand(category: Category, parent: Command?) : DiscordComma
     init {
         this.name = "add"
         this.help = "Add role reward"
-        this.guildOnly = true
         this.aliases = arrayOf("a")
         this.userPermissions = this.parent!!.userPermissions
     }
@@ -33,7 +32,7 @@ class AdminRewardAddCommand(category: Category, parent: Command?) : DiscordComma
 
                 val roleId = args[0]
                 event.guild.getRoleById(roleId)
-                    ?: throw IllegalArgumentException("Role `$roleId` does not exist")
+                        ?: throw IllegalArgumentException("Role `$roleId` does not exist")
             } else {
                 event.message.mentions.roles[0]
             }
@@ -47,7 +46,7 @@ class AdminRewardAddCommand(category: Category, parent: Command?) : DiscordComma
 
                 val roleId = args[1]
                 event.guild.getRoleById(roleId)
-                    ?: throw IllegalArgumentException("Role `$roleId` does not exist")
+                        ?: throw IllegalArgumentException("Role `$roleId` does not exist")
             } else {
                 event.message.mentions.roles[1]
             }

@@ -1,8 +1,8 @@
 package com.dongtronic.diabot.platforms.discord.commands.quote
 
 import com.dongtronic.diabot.data.mongodb.QuoteDTO
-import net.dv8tion.jda.api.entities.MessageEmbed
 import net.dv8tion.jda.api.EmbedBuilder
+import net.dv8tion.jda.api.entities.MessageEmbed
 import java.time.Instant
 
 /**

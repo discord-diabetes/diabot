@@ -12,15 +12,14 @@ class NightscoutAdminCommand(category: Category) : DiscordCommand(category, null
     init {
         this.name = "nightscoutadmin"
         this.help = "Administrator commands for Nightscout"
-        this.guildOnly = true
         this.aliases = arrayOf("nsadmin", "na")
         this.examples = arrayOf("diabot nsadmin list", "diabot nsadmin set <user> <url>", "diabot nsadmin delete <user>")
         this.userPermissions = arrayOf(Permission.ADMINISTRATOR)
         this.children = arrayOf(
-            NightscoutAdminSetCommand(category, this),
-            NightscoutAdminDeleteCommand(category, this),
-            NightscoutAdminSimpleCommand(category, this),
-            NightscoutAdminGraphCommand(category, this),
+                NightscoutAdminSetCommand(category, this),
+                NightscoutAdminDeleteCommand(category, this),
+                NightscoutAdminSimpleCommand(category, this),
+                NightscoutAdminGraphCommand(category, this),
         )
     }
 

@@ -180,7 +180,7 @@ class HelpListener : Consumer<CommandEvent> {
         val isExtendedCommand = command is DiscordCommand
         var extendedCommand: DiscordCommand? = null
         if (isExtendedCommand) {
-            extendedCommand = command as DiscordCommand
+            extendedCommand = command
         }
 
         builder.setTitle("Help")
@@ -201,7 +201,7 @@ class HelpListener : Consumer<CommandEvent> {
         }
 
         if (isExtendedCommand && extendedCommand!!.parent != null) {
-            builder.addField("Parent command", extendedCommand.parent!!.name, false)
+            builder.addField("Parent command", extendedCommand.parent.name, false)
         }
 
         if (command.children.isNotEmpty()) {

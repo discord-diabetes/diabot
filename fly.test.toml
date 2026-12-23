@@ -1,7 +1,0 @@
-app = "diabot-discord-test"
-kill_signal = "SIGINT"
-kill_timeout = 5
-processes = []
-
-[build]
-image = "ghcr.io/discord-diabetes/diabot:dev"

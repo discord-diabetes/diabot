@@ -7,6 +7,7 @@ import com.dongtronic.diabot.util.logger
 import com.jagrosh.jdautilities.command.Command
 import com.jagrosh.jdautilities.command.CommandEvent
 import reactor.core.publisher.Mono
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class NightscoutPublicCommand(category: Category, parent: Command?) : DiscordCommand(category, parent) {
     private val nightscoutDAO = NightscoutDAO.instance
@@ -17,7 +18,7 @@ class NightscoutPublicCommand(category: Category, parent: Command?) : DiscordCom
     init {
         this.name = "public"
         this.help = "Make your Nightscout data public or private"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.ownerCommand = false
         this.aliases = arrayOf("pub", "p")
         this.category = category

@@ -11,11 +11,10 @@ class RewardsCommand(category: Category) : DiscordCommand(category, null) {
     init {
         this.name = "rewards"
         this.help = "Opt in or out of automatic role rewards"
-        this.guildOnly = true
         this.aliases = arrayOf("reward", "r")
         this.children = arrayOf(
-            RewardsOptInCommand(category, this),
-            RewardsOptOutCommand(category, this)
+                RewardsOptInCommand(category, this),
+                RewardsOptOutCommand(category, this)
         )
     }
 

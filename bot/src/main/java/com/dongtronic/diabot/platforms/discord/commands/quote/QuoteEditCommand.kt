@@ -14,7 +14,6 @@ class QuoteEditCommand(category: Category, parent: Command) : DiscordCommand(cat
     init {
         this.name = "edit"
         this.help = "Edits an existing quote by its ID"
-        this.guildOnly = true
         this.aliases = arrayOf("e")
         this.userPermissions = arrayOf(Permission.MESSAGE_MANAGE)
         this.examples = arrayOf(this.parent!!.name + " edit 1337 \"edited quote\" - edited author")
@@ -41,10 +40,10 @@ class QuoteEditCommand(category: Category, parent: Command) : DiscordCommand(cat
 
         oldQuote.flatMap {
             val dto = it.copy(
-                author = author,
-                message = message,
-                messageId = event.message.id,
-                channelId = event.channel.id
+                    author = author,
+                    message = message,
+                    messageId = event.message.id,
+                    channelId = event.channel.id
             )
             QuoteDAO.getInstance().updateQuote(dto)
         }.subscribe({

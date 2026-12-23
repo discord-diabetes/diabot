@@ -16,7 +16,6 @@ class NightscoutAdminSetCommand(category: Category, parent: Command?) : DiscordC
     init {
         this.name = "set"
         this.help = "Set Nightscout URL for a user"
-        this.guildOnly = true
         this.ownerCommand = true
         this.aliases = arrayOf("s")
         this.category = category
@@ -45,7 +44,7 @@ class NightscoutAdminSetCommand(category: Category, parent: Command?) : DiscordC
                 val userId = args[0]
                 // this can be left unisolated because this is an owner-only command
                 event.jda.getUserById(userId)
-                    ?: throw IllegalArgumentException("User `$userId` is not in the server")
+                        ?: throw IllegalArgumentException("User `$userId` is not in the server")
             } else {
                 event.message.mentions.users[0]
             }

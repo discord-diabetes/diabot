@@ -7,6 +7,7 @@ import com.jagrosh.jdautilities.command.Command
 import com.jagrosh.jdautilities.command.CommandEvent
 import com.mongodb.client.result.DeleteResult
 import com.mongodb.client.result.UpdateResult
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class NightscoutDeleteCommand(category: Category, parent: Command?) : DiscordCommand(category, parent) {
 
@@ -15,7 +16,7 @@ class NightscoutDeleteCommand(category: Category, parent: Command?) : DiscordCom
     init {
         this.name = "delete"
         this.help = "Delete Nightscout URL"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.ownerCommand = false
         this.aliases = arrayOf("d", "del", "r", "rm", "remove")
         this.category = category

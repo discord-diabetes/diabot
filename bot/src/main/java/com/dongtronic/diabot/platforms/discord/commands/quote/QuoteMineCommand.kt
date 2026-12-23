@@ -15,7 +15,6 @@ class QuoteMineCommand(category: Category, parent: QuoteCommand) : DiscordComman
     init {
         this.name = "mine"
         this.help = "Lists my quotes"
-        this.guildOnly = true
         this.aliases = arrayOf("m")
         this.examples = arrayOf(this.parent!!.name + " mine")
     }
@@ -24,10 +23,10 @@ class QuoteMineCommand(category: Category, parent: QuoteCommand) : DiscordComman
         if (!QuoteDAO.checkRestrictions(event.guildChannel, warnDisabledGuild = true, checkQuoteLimit = false)) return
 
         QuoteDAO.getInstance().getQuotes(event.guild.id, QuoteDTO::authorId eq event.member.id)
-            .collectList().subscribe(
-                {
-                    event.reply(createEmbed(event.author.name, it))
-                }, {
+                .collectList().subscribe(
+                        {
+                            event.reply(createEmbed(event.author.name, it))
+                        }, {
                     logger.info("Error finding all quotes for " + event.author.name)
                 })
     }

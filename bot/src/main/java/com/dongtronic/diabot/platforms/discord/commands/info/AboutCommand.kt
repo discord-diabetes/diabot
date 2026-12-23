@@ -6,13 +6,14 @@ import com.jagrosh.jdautilities.command.CommandEvent
 import net.dv8tion.jda.api.EmbedBuilder
 import net.dv8tion.jda.api.Permission
 import java.awt.Color
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class AboutCommand(
-    category: Category,
-    private val color: Color,
-    private val description: String,
-    private val features: Array<String>,
-    private val perms: Array<Permission>
+        category: Category,
+        private val color: Color,
+        private val description: String,
+        private val features: Array<String>,
+        private val perms: Array<Permission>
 ) : DiscordCommand(category, null) {
     private val replacementIcon = "+"
     private var oauthLink: String? = null
@@ -21,7 +22,7 @@ class AboutCommand(
     init {
         this.name = "about"
         this.help = "Shows info about Diabot"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.botPermissions = arrayOf(Permission.MESSAGE_EMBED_LINKS)
     }
 
@@ -68,14 +69,14 @@ class AboutCommand(
         }
 
         val description = StringBuilder()
-            .append("Hello! I am **${event.selfUser.name}**, ")
-            .append("$description.")
-            .append("\nI was written in Kotlin by **$author**")
-            .append(" using Chew's [JDA-Utilities fork](https://github.com/Chew/JDA-Chewtils)")
-            .append(" and the [JDA library](https://github.com/DV8FromTheWorld/JDA).")
-            .append("\nType `${event.client.textualPrefix}${event.client.helpWord}` to see my commands!")
-            .append(" $inviteMessage.")
-            .append("\n\nSome of my features include: ```css")
+                .append("Hello! I am **${event.selfUser.name}**, ")
+                .append("$description.")
+                .append("\nI was written in Kotlin by **$author**")
+                .append(" using Chew's [JDA-Utilities fork](https://github.com/Chew/JDA-Chewtils)")
+                .append(" and the [JDA library](https://github.com/DV8FromTheWorld/JDA).")
+                .append("\nType `${event.client.textualPrefix}${event.client.helpWord}` to see my commands!")
+                .append(" $inviteMessage.")
+                .append("\n\nSome of my features include: ```css")
 
         for (feature in features) {
             description.append("\n")

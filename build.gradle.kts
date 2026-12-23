@@ -19,15 +19,19 @@ fun isStable(version: String): Boolean {
 }
 
 // https://github.com/ben-manes/gradle-versions-plugin
-tasks.withType<DependencyUpdatesTask> {
+tasks.withType<DependencyUpdatesTask>().configureEach {
     rejectVersionIf {
         // Exclude unstable dependency versions from update check(er)
         !isStable(candidate.version) && isStable(currentVersion)
     }
 }
 
-val reportMerge by tasks.registering(io.gitlab.arturbosch.detekt.report.ReportMergeTask::class) {
-    output.set(rootProject.layout.buildDirectory.file("reports/detekt/merge.sarif")) // or "reports/detekt/merge.sarif"
+val reportMerge = tasks.register<io.gitlab.arturbosch.detekt.report.ReportMergeTask>("reportMerge") {
+    output.set(layout.buildDirectory.file("reports/detekt/merge.sarif"))
+}
+
+dependencies {
+    implementation(project(":bot"))
 }
 
 allprojects {
@@ -36,12 +40,6 @@ allprojects {
     val libs = rootProject.libs
     apply(plugin = "org.jetbrains.kotlin.jvm")
     apply(plugin = "io.gitlab.arturbosch.detekt")
-
-    repositories {
-        mavenCentral()
-        maven("https://jitpack.io")
-        maven("https://m2.chew.pro/releases")
-    }
 
     dependencies {
         implementation(libs.kotlin.stdlib)
@@ -60,7 +58,7 @@ allprojects {
     }
 
     kotlin {
-        jvmToolchain(21)
+        jvmToolchain(25)
     }
 
     tasks.withType<Test>().configureEach {
@@ -82,35 +80,38 @@ allprojects {
         )
     }
 
-    tasks.withType<io.gitlab.arturbosch.detekt.Detekt> {
+    tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
         reports {
             html.required.set(true)
-            html.outputLocation.set(file("build/reports/detekt.html"))
+            html.outputLocation.set(layout.buildDirectory.file("reports/detekt.html"))
 
             txt.required.set(true)
-            txt.outputLocation.set(file("build/reports/detekt.txt"))
+            txt.outputLocation.set(layout.buildDirectory.file("reports/detekt.txt"))
 
             sarif.required.set(true)
-            sarif.outputLocation.set(file("build/reports/detekt.sarif"))
+            sarif.outputLocation.set(layout.buildDirectory.file("reports/detekt.sarif"))
 
             md.required.set(false)
             xml.required.set(false)
         }
 
         finalizedBy(reportMerge)
+    }
 
-        reportMerge {
-            input.from(sarifReportFile)
-        }
+    reportMerge.configure {
+        input.from(layout.buildDirectory.file("reports/detekt.sarif"))
     }
 }
 
 tasks.register("stage") {
-    dependsOn("clean", "shadowJar")
+    dependsOn(tasks.shadowJar)
 }
 
 tasks.shadowJar {
     exclude("logback-test.xml")
+    filesMatching("META-INF/*.kotlin_module") {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
     archiveBaseName.set("diabot")
     archiveClassifier.set("")
     archiveVersion.set("")

@@ -5,6 +5,7 @@ import com.dongtronic.diabot.util.logger
 import redis.clients.jedis.Jedis
 
 @Deprecated(level = DeprecationLevel.WARNING, message = "Support for Redis will be removed in Diabot version 2")
+@Suppress("DEPRECATION") // This legacy implementation uses other deprecated Redis APIs.
 class AdminDAO private constructor() {
     private var jedis: Jedis? = null
     private val logger = logger()

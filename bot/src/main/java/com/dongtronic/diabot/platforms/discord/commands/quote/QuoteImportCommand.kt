@@ -36,7 +36,6 @@ class QuoteImportCommand(category: Category, parent: QuoteCommand) : DiscordComm
     init {
         this.name = "import"
         this.help = "Imports UB3R-B0T quotes from a JSON file, either provided via a URL or a file attachment"
-        this.guildOnly = true
         this.ownerCommand = true
         this.hidden = true
         this.aliases = arrayOf()
@@ -60,19 +59,19 @@ class QuoteImportCommand(category: Category, parent: QuoteCommand) : DiscordComm
         // create an interactive session:
         // listens for a URL or attachment from the user's next message
         event.jda.listenOnce(MessageReceivedEvent::class.java)
-            .filter { e -> e.author == event.author && e.channel == event.channel }
-            .timeout(Duration.ofSeconds(90)) {
-                pendingRequests.remove(event.author)
-                event.replyWarning("${event.author.asMention} - Import timed out")
-            }
-            .subscribe { e ->
-                if (e.message.contentStripped == "cancel") {
+                .filter { e -> e.author == event.author && e.channel == event.channel }
+                .timeout(Duration.ofSeconds(90)) {
                     pendingRequests.remove(event.author)
-                    event.replySuccess("${event.author.asMention} - Import cancelled")
-                } else {
-                    parse(event, e.message.contentDisplay, e.message)
+                    event.replyWarning("${event.author.asMention} - Import timed out")
                 }
-            }
+                .subscribe { e ->
+                    if (e.message.contentStripped == "cancel") {
+                        pendingRequests.remove(event.author)
+                        event.replySuccess("${event.author.asMention} - Import cancelled")
+                    } else {
+                        parse(event, e.message.contentDisplay, e.message)
+                    }
+                }
     }
 
     /**
@@ -110,38 +109,38 @@ class QuoteImportCommand(category: Category, parent: QuoteCommand) : DiscordComm
         } else {
             getUrlText(args)
         }.subscribeOn(Schedulers.boundedElastic())
-            // Delete the message which has the file/attachment once retrieved and indicate the task started
-            .doFinally {
-                // if we delete their first message then send a new message
-                if (message == event.message) {
-                    event.reply("$mention Starting import task..")
-                } else {
-                    event.reactSuccess()
-                }
-
-                message.delete().queue()
-            }
-            // Map from JSON to data class
-            .flatMapMany { mapper.readValue<List<Ub3rQuote>>(it).toFlux() }
-            // Upsert
-            .flatMap {
-                if (it.server.isNotBlank() && it.server != event.guild.id) {
-                    return@flatMap Mono.error<QuoteDTO>(IllegalArgumentException("Quotes must be from the current server"))
-                }
-
-                val diabotQuote = it.toDiabotQuote(event.guild)
-                upsertQuote(diabotQuote)
-                    // Used for final statistics
-                    .doOnNext { successful.getAndIncrement() }
-                    .onErrorContinue { throwable, quote ->
-                        failed.getAndIncrement()
-                        logger.warn("Could not import $quote", throwable)
+                // Delete the message which has the file/attachment once retrieved and indicate the task started
+                .doFinally {
+                    // if we delete their first message then send a new message
+                    if (message == event.message) {
+                        event.reply("$mention Starting import task..")
+                    } else {
+                        event.reactSuccess()
                     }
-            }
-            // Unwrap throwables from `ReactiveException`
-            .onErrorMap(Exceptions::unwrap)
-            // Remove user from the pending requests once all quotes have been processed
-            .doFinally { pendingRequests.remove(message.author) }
+
+                    message.delete().queue()
+                }
+                // Map from JSON to data class
+                .flatMapMany { mapper.readValue<List<Ub3rQuote>>(it).toFlux() }
+                // Upsert
+                .flatMap {
+                    if (it.server.isNotBlank() && it.server != event.guild.id) {
+                        return@flatMap Mono.error<QuoteDTO>(IllegalArgumentException("Quotes must be from the current server"))
+                    }
+
+                    val diabotQuote = it.toDiabotQuote(event.guild)
+                    upsertQuote(diabotQuote)
+                            // Used for final statistics
+                            .doOnNext { successful.getAndIncrement() }
+                            .onErrorContinue { throwable, quote ->
+                                failed.getAndIncrement()
+                                logger.warn("Could not import $quote", throwable)
+                            }
+                }
+                // Unwrap throwables from `ReactiveException`
+                .onErrorMap(Exceptions::unwrap)
+                // Remove user from the pending requests once all quotes have been processed
+                .doFinally { pendingRequests.remove(message.author) }
 
         importQuotes.subscribe({
             // on each
@@ -237,10 +236,10 @@ class QuoteImportCommand(category: Category, parent: QuoteCommand) : DiscordComm
         return Mono.fromCallable {
             val client = OkHttpClient()
             val request = Request.Builder()
-                .get()
-                .url(url)
-                .addHeader("user-agent", "github.com_reddit-diabetes_diabot")
-                .build()
+                    .get()
+                    .url(url)
+                    .addHeader("user-agent", "github.com_reddit-diabetes_diabot")
+                    .build()
 
             client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) {
@@ -257,15 +256,15 @@ class QuoteImportCommand(category: Category, parent: QuoteCommand) : DiscordComm
      */
     @JsonAutoDetect
     data class Ub3rQuote(
-        val id: String,
-        val nick: String,
-        val userId: String,
-        val channel: String? = null,
-        val server: String,
-        val text: String,
-        val messageId: String,
-        val time: Long,
-        val dateTime: String
+            val id: String,
+            val nick: String,
+            val userId: String,
+            val channel: String? = null,
+            val server: String,
+            val text: String,
+            val messageId: String,
+            val time: Long,
+            val dateTime: String
     ) {
         /**
          * Converts this UB3R-B0T quote into a Diabot [QuoteDTO]
@@ -284,14 +283,14 @@ class QuoteImportCommand(category: Category, parent: QuoteCommand) : DiscordComm
             }
 
             return QuoteDTO(
-                quoteId = id,
-                guildId = server,
-                channelId = channelId,
-                author = nick,
-                authorId = userId,
-                message = text,
-                messageId = messageId,
-                time = time
+                    quoteId = id,
+                    guildId = server,
+                    channelId = channelId,
+                    author = nick,
+                    authorId = userId,
+                    message = text,
+                    messageId = messageId,
+                    time = time
             )
         }
     }

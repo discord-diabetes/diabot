@@ -37,6 +37,7 @@ import java.awt.Color
 import java.net.UnknownHostException
 import java.time.Instant
 import java.time.temporal.ChronoUnit
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
 
@@ -46,18 +47,18 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
         this.name = "nightscout"
         this.help = "Get the most recent info from any Nightscout site"
         this.arguments = "Partial Nightscout url (part before .herokuapp.com)"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.aliases = arrayOf("ns", "bg", "bs")
         this.examples = arrayOf(
-            "diabot nightscout casscout", "diabot ns", "diabot ns set https://casscout.herokuapp.com",
-            "diabot ns @SomeUser#1234", "diabot ns public false"
+                "diabot nightscout casscout", "diabot ns", "diabot ns set https://casscout.herokuapp.com",
+                "diabot ns @SomeUser#1234", "diabot ns public false"
         )
         this.children = arrayOf(
-            NightscoutSetUrlCommand(category, this),
-            NightscoutDeleteCommand(category, this),
-            NightscoutPublicCommand(category, this),
-            NightscoutSetTokenCommand(category, this),
-            NightscoutSetDisplayCommand(category, this)
+                NightscoutSetUrlCommand(category, this),
+                NightscoutDeleteCommand(category, this),
+                NightscoutPublicCommand(category, this),
+                NightscoutSetTokenCommand(category, this),
+                NightscoutSetDisplayCommand(category, this)
         )
     }
 
@@ -82,11 +83,11 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
             logger.debug("Sent Nightscout embed: {}", message)
         } catch (e: Exception) {
             event.reply(
-                if (e is NightscoutFetchException) {
-                    handleGrabError(e.originalException, event.author, e.userDTO)
-                } else {
-                    handleError(e)
-                }
+                    if (e is NightscoutFetchException) {
+                        handleGrabError(e.originalException, event.author, e.userDTO)
+                    } else {
+                        handleError(e)
+                    }
             )
         }
     }
@@ -127,7 +128,7 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
         // Try to get nightscout data from username/nickname
         val namedMember = event.event.guild.members.filter {
             it.effectiveName.equals(event.args, true) ||
-                it.user.name.equals(event.args, true)
+                    it.user.name.equals(event.args, true)
         }.getOrNull(0)
 
         if (namedMember != null) {
@@ -145,8 +146,8 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
     }
 
     private suspend fun NightscoutCommand.getMentionedMemberNightscoutData(
-        mentionedMembers: List<Member>,
-        event: CommandEvent
+            mentionedMembers: List<Member>,
+            event: CommandEvent
     ): NightscoutUserDTO {
         val member = mentionedMembers[0]
         val exception = IllegalArgumentException("User does not have a configured Nightscout URL.")
@@ -243,10 +244,10 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
      * @return The embed which was created
      */
     private fun buildResponse(
-        nsDTO: NightscoutDTO,
-        userDTO: NightscoutUserDTO,
-        short: Boolean,
-        builder: EmbedBuilder = EmbedBuilder()
+            nsDTO: NightscoutDTO,
+            userDTO: NightscoutUserDTO,
+            short: Boolean,
+            builder: EmbedBuilder = EmbedBuilder()
     ): EmbedBuilder {
         val newest = nsDTO.getNewestEntry()
         val displayOptions = userDTO.displayOptions
@@ -385,9 +386,9 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
      */
     private fun getUsersForDomain(domain: String): Flow<NightscoutUserDTO> {
         return NightscoutDAO.instance.getUsersForURL(domain)
-            // if there are no users then return an empty Flux
-            .onErrorResume(NoSuchElementException::class) { Flux.empty() }
-            .asFlow()
+                // if there are no users then return an empty Flux
+                .onErrorResume(NoSuchElementException::class) { Flux.empty() }
+                .asFlow()
     }
 
     /**
@@ -399,9 +400,9 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
      * @return A [NightscoutUserDTO] instance belonging to the given user
      */
     private suspend fun getUserDto(
-        user: User,
-        member: Member? = null,
-        throwable: Throwable = UnconfiguredNightscoutException()
+            user: User,
+            member: Member? = null,
+            throwable: Throwable = UnconfiguredNightscoutException()
     ): NightscoutUserDTO {
         try {
             val nsUser = NightscoutDAO.instance.getUser(user.id).awaitSingle()
@@ -483,7 +484,7 @@ class NightscoutCommand(category: Category) : DiscordCommand(category, null) {
                     if (ex.code() == 401) {
                         message += if (userDTO.jdaUser != null && userDTO.jdaUser == author) {
                             "Could not authenticate to Nightscout. Please set an authentication token with `/nightscout set token <token>`, " +
-                                "or view our [setup guide](https://github.com/discord-diabetes/diabot/blob/main/docs/nightscout_setup.md)."
+                                    "or view our [setup guide](https://github.com/discord-diabetes/diabot/blob/main/docs/nightscout_setup.md)."
                         } else {
                             "Nightscout data is unreadable due to missing token."
                         }

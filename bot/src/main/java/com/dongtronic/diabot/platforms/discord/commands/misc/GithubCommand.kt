@@ -3,6 +3,7 @@ package com.dongtronic.diabot.platforms.discord.commands.misc
 import com.dongtronic.diabot.platforms.discord.commands.DiscordCommand
 import com.jagrosh.jdautilities.command.CommandEvent
 import net.dv8tion.jda.api.EmbedBuilder
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class GithubCommand(category: Category) : DiscordCommand(category, null) {
 
@@ -10,7 +11,7 @@ class GithubCommand(category: Category) : DiscordCommand(category, null) {
         this.name = "github"
         this.help = "Get the GitHub link for Diabot"
         this.hidden = false
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
     }
 
     override fun execute(event: CommandEvent) {

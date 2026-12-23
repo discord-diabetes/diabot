@@ -13,7 +13,6 @@ class AdminUsernameHintCommand(category: Category, parent: Command?) : DiscordCo
     init {
         this.name = "hint"
         this.help = "Set or view username enforcement hint"
-        this.guildOnly = true
         this.aliases = arrayOf("h", "help")
         this.userPermissions = this.parent!!.userPermissions
     }

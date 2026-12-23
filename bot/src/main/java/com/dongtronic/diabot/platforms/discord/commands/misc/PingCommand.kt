@@ -9,7 +9,6 @@ class PingCommand(category: Category) : DiscordCommand(category, null) {
     init {
         this.name = "ping"
         this.help = "checks the bot's latency"
-        this.guildOnly = true
         this.aliases = arrayOf("pong")
         this.hidden = true
     }

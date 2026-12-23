@@ -8,6 +8,7 @@ import com.jagrosh.jdautilities.command.Command
 import com.jagrosh.jdautilities.command.CommandEvent
 import net.dv8tion.jda.api.entities.User
 import reactor.core.publisher.Mono
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class NightscoutSetDisplayCommand(category: Category, parent: Command?) : DiscordCommand(category, parent) {
     companion object {
@@ -20,7 +21,7 @@ class NightscoutSetDisplayCommand(category: Category, parent: Command?) : Discor
     init {
         this.name = "display"
         this.help = "Set display options for NS cards"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.ownerCommand = false
         this.aliases = arrayOf("setdisplay")
         this.category = category

@@ -16,21 +16,20 @@ class QuoteCommand(category: Category) : DiscordCommand(category, null) {
     init {
         this.name = "quote"
         this.help = "Gets saved quotes"
-        this.guildOnly = true
         this.aliases = arrayOf("q")
         this.examples = arrayOf(
-            "diabot quote",
-            "diabot quote 1337",
-            "diabot quote @Cas",
-            "diabot quote 795873471530926100"
+                "diabot quote",
+                "diabot quote 1337",
+                "diabot quote @Cas",
+                "diabot quote 795873471530926100"
         )
         this.children = arrayOf(
-            QuoteAddCommand(category, this),
-            QuoteDeleteCommand(category, this),
-            QuoteEditCommand(category, this),
-            QuoteImportCommand(category, this),
-            QuoteMineCommand(category, this),
-            QuoteSearchCommand(category, this)
+                QuoteAddCommand(category, this),
+                QuoteDeleteCommand(category, this),
+                QuoteEditCommand(category, this),
+                QuoteImportCommand(category, this),
+                QuoteMineCommand(category, this),
+                QuoteSearchCommand(category, this)
         )
     }
 

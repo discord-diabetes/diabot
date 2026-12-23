@@ -7,6 +7,7 @@ import com.jagrosh.jdautilities.command.Command
 import com.jagrosh.jdautilities.command.CommandEvent
 import net.dv8tion.jda.api.EmbedBuilder
 import net.dv8tion.jda.api.entities.MessageEmbed
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class InfoListCommand(category: Category, parent: Command) : DiscordCommand(category, parent) {
 
@@ -15,7 +16,7 @@ class InfoListCommand(category: Category, parent: Command) : DiscordCommand(cate
     init {
         this.name = "list"
         this.help = "List projects"
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
         this.aliases = arrayOf("l", "ls")
         this.examples = arrayOf(this.getName())
     }

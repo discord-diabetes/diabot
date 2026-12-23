@@ -5,7 +5,8 @@ import net.dv8tion.jda.api.events.interaction.ModalInteractionEvent
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent
 import net.dv8tion.jda.api.interactions.commands.build.CommandData
-import net.dv8tion.jda.api.interactions.components.buttons.Button
+import net.dv8tion.jda.api.components.actionrow.ActionRow
+import net.dv8tion.jda.api.components.buttons.Button
 
 interface ApplicationCommand {
     val commandName: String
@@ -24,17 +25,17 @@ interface ApplicationCommand {
         val reportButton = Button.link("https://github.com/discord-diabetes/diabot/issues/new?assignees=&labels=bug&template=bug_report.md", "Report bug")
 
         if (event.isAcknowledged) {
-            event.hook.setEphemeral(true).editOriginal(message).setActionRow(reportButton).queue()
+            event.hook.setEphemeral(true).editOriginal(message).setComponents(ActionRow.of(reportButton)).queue()
         } else {
-            event.reply(message).addActionRow(reportButton).setEphemeral(true).queue()
+            event.reply(message).addComponents(ActionRow.of(reportButton)).setEphemeral(true).queue()
         }
         logger().error(exception.message, exception)
     }
 
     fun replyError(event: ButtonInteractionEvent, exception: Throwable, message: String) {
-        event.editMessage(message).setActionRow(
-            Button.link("https://github.com/discord-diabetes/diabot/issues/new?assignees=&labels=bug&template=bug_report.md", "Report bug")
-        ).queue()
+        event.editMessage(message).setComponents(ActionRow.of(
+                Button.link("https://github.com/discord-diabetes/diabot/issues/new?assignees=&labels=bug&template=bug_report.md", "Report bug")
+        )).queue()
         logger().error(exception.message, exception)
     }
 }

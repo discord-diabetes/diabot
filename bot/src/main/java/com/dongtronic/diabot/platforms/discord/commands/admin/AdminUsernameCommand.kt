@@ -17,15 +17,14 @@ class AdminUsernameCommand(category: Category, parent: Command?) : DiscordComman
     init {
         this.name = "usernames"
         this.help = "Username rule enforcement"
-        this.guildOnly = true
         this.ownerCommand = false
         this.userPermissions = arrayOf(Permission.ADMINISTRATOR)
         this.aliases = arrayOf("u")
         this.children = arrayOf(
-            AdminUsernamePatternCommand(category, this),
-            AdminUsernameEnableCommand(category, this),
-            AdminUsernameDisableCommand(category, this),
-            AdminUsernameHintCommand(category, this)
+                AdminUsernamePatternCommand(category, this),
+                AdminUsernameEnableCommand(category, this),
+                AdminUsernameDisableCommand(category, this),
+                AdminUsernameHintCommand(category, this)
         )
     }
 

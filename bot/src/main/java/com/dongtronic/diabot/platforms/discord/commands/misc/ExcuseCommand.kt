@@ -5,6 +5,7 @@ import com.dongtronic.diabot.util.logger
 import com.jagrosh.jdautilities.command.Command
 import com.jagrosh.jdautilities.command.CommandEvent
 import java.io.IOException
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class ExcuseCommand(category: Category) : Command() {
 
@@ -12,7 +13,7 @@ class ExcuseCommand(category: Category) : Command() {
         this.name = "excuse"
         this.help = "gibs excus"
         this.category = category
-        this.guildOnly = false
+        this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
     }
 
     override fun execute(event: CommandEvent) {

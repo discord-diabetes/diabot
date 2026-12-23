@@ -16,11 +16,10 @@ class QuoteSearchCommand(category: Category, parent: QuoteCommand) : DiscordComm
     init {
         this.name = "search"
         this.help = "Searches through quotes for keywords (quotes contain *all* key words)"
-        this.guildOnly = true
         this.aliases = arrayOf("s")
         this.examples = arrayOf(
-            "diabot quote search some funny words",
-            "diabot quote search r keyword"
+                "diabot quote search some funny words",
+                "diabot quote search r keyword"
         )
 
         this.maxNumberOfQuotes = System.getenv().getOrDefault("QUOTE_MAX_SEARCH_DISPLAY", "10").toInt()

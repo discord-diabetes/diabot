@@ -14,7 +14,6 @@ class RewardsOptInCommand(category: Category, parent: Command) : DiscordCommand(
     init {
         this.name = "optin"
         this.help = "Opts in to receiving automatic role rewards"
-        this.guildOnly = true
         this.aliases = arrayOf("oi", "i")
         this.examples = arrayOf("optin", "oi", "i")
     }

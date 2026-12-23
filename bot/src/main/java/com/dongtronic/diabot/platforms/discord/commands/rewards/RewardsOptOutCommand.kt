@@ -14,7 +14,6 @@ class RewardsOptOutCommand(category: Category, parent: Command) : DiscordCommand
     init {
         this.name = "optout"
         this.help = "Opts out of receiving automatic role rewards"
-        this.guildOnly = true
         this.aliases = arrayOf("ou", "o")
         this.examples = arrayOf("optout", "ou", "o")
     }

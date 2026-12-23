@@ -7,6 +7,7 @@ import redis.clients.jedis.Jedis
 import java.util.*
 
 @Deprecated(level = DeprecationLevel.WARNING, message = "Support for Redis will be removed in Diabot version 2")
+@Suppress("DEPRECATION") // This legacy implementation uses other deprecated Redis APIs.
 class NightscoutDAO private constructor() {
     private var jedis: Jedis? = null
     private val logger = logger()
@@ -58,7 +59,7 @@ class NightscoutDAO private constructor() {
     fun getNightscoutDisplay(userId: String): String {
         val redisKey = RedisKeyFormats.nightscoutDisplayFormat.replace("{{userid}}", userId)
 
-        return jedis!!.get(redisKey)?.toString() ?: ""
+        return jedis!!.get(redisKey) ?: ""
     }
 
     fun setNightscoutDisplay(userId: String, display: String) {
@@ -76,7 +77,7 @@ class NightscoutDAO private constructor() {
     fun getNightscoutToken(userId: String): String? {
         val redisKey = RedisKeyFormats.nightscoutTokenFormat.replace("{{userid}}", userId)
 
-        return jedis!!.get(redisKey)?.toString()
+        return jedis!!.get(redisKey)
     }
 
     fun setNightscoutToken(userId: String, token: String) {

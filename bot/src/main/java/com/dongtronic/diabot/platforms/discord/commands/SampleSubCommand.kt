@@ -3,6 +3,7 @@ package com.dongtronic.diabot.platforms.discord.commands
 import com.dongtronic.diabot.util.logger
 import com.jagrosh.jdautilities.command.Command
 import com.jagrosh.jdautilities.command.CommandEvent
+import net.dv8tion.jda.api.interactions.InteractionContextType
 
 class SampleSubCommand(category: Category, parent: Command?) : DiscordCommand(category, parent) {
 
@@ -11,15 +12,14 @@ class SampleSubCommand(category: Category, parent: Command?) : DiscordCommand(ca
     init {
         this.name = "sub"
         this.help = "an example sub command"
-        this.guildOnly = true
         this.ownerCommand = false
         this.aliases = arrayOf("s")
         this.category = category
         this.examples = arrayOf(this.parent!!.name + " sub")
         this.children = arrayOf(
-            SampleListSubCommand(category, this),
-            SampleAddSubCommand(category, this),
-            SampleDeleteSubCommand(category, this)
+                SampleListSubCommand(category, this),
+                SampleAddSubCommand(category, this),
+                SampleDeleteSubCommand(category, this)
         )
     }
 
@@ -34,7 +34,7 @@ class SampleSubCommand(category: Category, parent: Command?) : DiscordCommand(ca
         init {
             this.name = "list"
             this.help = "an example list subcommand"
-            this.guildOnly = false
+            this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
             this.aliases = arrayOf("l")
         }
 
@@ -49,7 +49,7 @@ class SampleSubCommand(category: Category, parent: Command?) : DiscordCommand(ca
         init {
             this.name = "add"
             this.help = "an example add subcommand"
-            this.guildOnly = false
+            this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
             this.aliases = arrayOf("a")
         }
 
@@ -64,7 +64,7 @@ class SampleSubCommand(category: Category, parent: Command?) : DiscordCommand(ca
         init {
             this.name = "delete"
             this.help = "an example delete subcommand"
-            this.guildOnly = false
+            this.contexts = arrayOf(InteractionContextType.GUILD, InteractionContextType.BOT_DM)
             this.aliases = arrayOf("remove", "d", "r")
         }
 

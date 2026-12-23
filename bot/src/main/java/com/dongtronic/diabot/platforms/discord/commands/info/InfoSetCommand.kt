@@ -14,7 +14,6 @@ class InfoSetCommand(category: Category, parent: Command) : DiscordCommand(categ
     init {
         this.name = "set"
         this.help = "Set project information"
-        this.guildOnly = true
         this.aliases = arrayOf("s")
         this.userPermissions = arrayOf(Permission.MANAGE_CHANNEL)
         this.examples = arrayOf(this.getName() + " openaps openaps is a project for ...")
