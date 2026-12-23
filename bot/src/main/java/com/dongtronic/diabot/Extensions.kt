@@ -41,18 +41,18 @@ suspend fun CommandEvent.suspendNameOf(user: User): String {
     return NicknameUtils.suspendDetermineDisplayName(this, user)
 }
 
-fun <T> RestAction<T>.submitMono(): Mono<T> {
+fun <T : Any> RestAction<T>.submitMono(): Mono<T> {
     return submit().toMono()
 }
 
-fun <T, U : Any> Flux<T>.mapNotNull(transform: (T) -> U?): Flux<U> {
+fun <T : Any, U : Any> Flux<T>.mapNotNull(transform: (T) -> U?): Flux<U> {
     return this.flatMap {
         val result = transform.invoke(it)
         return@flatMap result?.toMono() ?: Flux.empty()
     }
 }
 
-fun <T, U : Any> Flux<T>.flatMapNotNull(transform: (T) -> Publisher<U>?): Flux<U> {
+fun <T : Any, U : Any> Flux<T>.flatMapNotNull(transform: (T) -> Publisher<U>?): Flux<U> {
     return this.flatMap {
         val result = transform.invoke(it)
         return@flatMap result?.toMono() ?: Flux.empty()

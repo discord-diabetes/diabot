@@ -131,7 +131,7 @@ class BgGraph(
         // axis group 0 will be used for creating lines on the graph.
         // the series which use the preferred glucose unit will then baseline creation off the tick labels for this unit
         xySeries.yAxisGroup = if (preferredUnits) 0 else 1
-        xySeries.xySeriesRenderStyle = settings.plotMode.renderStyle
+        xySeries.setXYSeriesRenderStyle(settings.plotMode.renderStyle)
 
         var yAxisMin = Y_AXIS_MIN
         // add 15 to give extra room

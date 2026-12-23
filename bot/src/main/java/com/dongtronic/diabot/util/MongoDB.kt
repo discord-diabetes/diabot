@@ -82,7 +82,7 @@ val caseCollation: Collation = Collation.builder()
     .locale("en")
     .build()
 
-fun <T> MongoCollection<T>.findOne(vararg filter: Bson): Mono<T> {
+fun <T : Any> MongoCollection<T>.findOne(vararg filter: Bson): Mono<T> {
     return Mono.from(find(*filter).collation(caseCollation).limit(1)).errorOnEmpty()
 }
 
@@ -92,14 +92,14 @@ inline fun <reified T : Any> MongoCollection<T>.findOneRandom(vararg filter: Bso
     return Mono.from(aggregate<T>(filters, count).collation(caseCollation)).errorOnEmpty()
 }
 
-fun <T> MongoCollection<T>.findMany(vararg filter: Bson): Flux<T> {
+fun <T : Any> MongoCollection<T>.findMany(vararg filter: Bson): Flux<T> {
     return Flux.from(find(*filter).collation(caseCollation)).errorOnEmpty()
 }
 
-fun <T> Mono<T>.errorOnEmpty(throwable: Throwable = NoSuchElementException()): Mono<T> {
+fun <T : Any> Mono<T>.errorOnEmpty(throwable: Throwable = NoSuchElementException()): Mono<T> {
     return switchIfEmpty(Mono.error(throwable))
 }
 
-fun <T> Flux<T>.errorOnEmpty(throwable: Throwable = NoSuchElementException()): Flux<T> {
+fun <T : Any> Flux<T>.errorOnEmpty(throwable: Throwable = NoSuchElementException()): Flux<T> {
     return switchIfEmpty(Flux.error(throwable))
 }
